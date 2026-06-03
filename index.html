@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast - Professional Weather App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-default">
+    <div class="app-container">
+        
+        <!-- Header / Search Section -->
+        <header class="header glass">
+            <div class="logo">
+                <i class="fas fa-cloud-sun-rain"></i>
+                <span>SkyCast</span>
+            </div>
+            
+            <form id="search-form" class="search-bar">
+                <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off">
+                <button type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+                <button type="button" id="location-btn" aria-label="Use Current Location" title="Current Location"><i class="fas fa-location-crosshairs"></i></button>
+            </form>
+            
+            <div class="controls">
+                <div class="unit-toggle">
+                    <input type="checkbox" id="unit-checkbox">
+                    <label for="unit-checkbox" class="toggle-label">
+                        <span class="celsius">°C</span>
+                        <span class="fahrenheit">°F</span>
+                        <div class="toggle-ball"></div>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-msg" class="error-card glass hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="error-text">City not found. Please try again.</p>
+            </div>
+
+            <div class="dashboard hidden" id="dashboard">
+                
+                <!-- Left Column: Current Weather & History -->
+                <div class="left-panel">
+                    
+                    <!-- Current Weather Card -->
+                    <section class="current-weather glass fade-in">
+                        <div class="city-info">
+                            <h2 id="city-name">London</h2>
+                            <span id="country-badge" class="badge">UK</span>
+                            <p id="current-date">Monday, 1 Jan</p>
+                        </div>
+                        
+                        <div class="temp-container">
+                            <img id="weather-icon" src="" alt="Weather Icon" class="weather-icon-large">
+                            <div class="temperature">
+                                <span id="current-temp">20</span>
+                                <span class="temp-unit">°C</span>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-desc">
+                            <h3 id="weather-condition">Partly Cloudy</h3>
+                            <p>Feels like <span id="feels-like">22</span><span class="temp-unit">°C</span></p>
+                        </div>
+                    </section>
+
+                    <!-- Search History -->
+                    <section class="search-history glass fade-in" style="animation-delay: 0.1s;">
+                        <h3>Recent Searches</h3>
+                        <ul id="history-list" class="history-list">
+                            <!-- History items injected via JS -->
+                        </ul>
+                    </section>
+
+                </div>
+
+                <!-- Right Column: Details & Forecast -->
+                <div class="right-panel">
+                    
+                    <!-- Weather Details Grid -->
+                    <section class="weather-details glass fade-in" style="animation-delay: 0.2s;">
+                        <h3>Weather Details</h3>
+                        <div class="details-grid">
+                            <div class="detail-card">
+                                <i class="fas fa-droplet"></i>
+                                <h4>Humidity</h4>
+                                <p><span id="humidity">0</span>%</p>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-wind"></i>
+                                <h4>Wind Speed</h4>
+                                <p><span id="wind-speed">0</span> <span id="wind-unit">m/s</span></p>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-gauge-high"></i>
+                                <h4>Pressure</h4>
+                                <p><span id="pressure">0</span> hPa</p>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-eye"></i>
+                                <h4>Visibility</h4>
+                                <p><span id="visibility">0</span> km</p>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-sunrise"></i>
+                                <h4>Sunrise</h4>
+                                <p id="sunrise-time">--:--</p>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-sunset"></i>
+                                <h4>Sunset</h4>
+                                <p id="sunset-time">--:--</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 5-Day Forecast -->
+                    <section class="forecast glass fade-in" style="animation-delay: 0.3s;">
+                        <h3>5-Day Forecast</h3>
+                        <div class="forecast-container" id="forecast-container">
+                            <!-- Forecast items injected via JS -->
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
